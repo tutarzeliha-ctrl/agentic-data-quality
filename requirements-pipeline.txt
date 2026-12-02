@@ -1,0 +1,3 @@
+# Extra packages for the command-line pipeline (pipelines/prefect_pipeline.py)
+-r requirements.txt
+prefect

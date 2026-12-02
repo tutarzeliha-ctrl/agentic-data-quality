@@ -43,6 +43,22 @@ checks first and asks an LLM to interpret the results.
   calls. `RemediationAgent` returns suggested fixes as text and does not execute
   anything.
 
+### Prefect pipeline (command line)
+
+`pipelines/prefect_pipeline.py` runs the three rule-based agents as a Prefect flow
+(load → validate → suggest fixes and report) on `sample_data.csv` and logs each run
+to a local SQLite table (`quality_metrics.db`, not committed).
+
+```bash
+pip install -r requirements-pipeline.txt
+python pipelines/prefect_pipeline.py
+```
+
+Result on the bundled sample (500 rows): 25 missing `order_amount` values and
+45 invalid statuses (`INVALID_STATUS`, `UNKNOWN`), quality score 96.5%:
+100 − (missing + invalid) / (rows × columns) × 100. All three tasks finish in
+state `Completed`.
+
 Design choice: deterministic checks run first, and the LLM only interprets their
 summary. This keeps the detection reproducible and limits what is shared with an
 external API.

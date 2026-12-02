@@ -39,7 +39,7 @@ def process_and_log_task(validation_metrics: dict, df: pd.DataFrame):
     
     return quality_score, report
 
-@flow(name="Enterprise Data Quality Flow")
+@flow(name="Data Quality Flow")
 def data_quality_flow(data_path: str):
     df = load_data_task(data_path)
     metrics = validate_data_task(df)
